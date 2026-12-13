@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Somesh Upadhyay</title>
+
+  <!-- Google Fonts: Montserrat & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            bg: '#000000',
+            surface: '#0a0a0e',
+            muted: '#8e8e9b',
+            accent: '#ff3b30',
+            warm: '#ffcf70',
+            warmDeep: '#ff9d2e',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-black: #000000;
+      --surface: #0a0a0e;
+      --accent-red: #ff3b30;
+      --warm-glow: #ffcf70;
+      --warm-deep: #ff9d2e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Glass Navbar */
+    .glass-nav {
+      background: rgba(5, 5, 8, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Hide scrollbar for mobile nav */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* =====================================================================
+       LAMP & VOLUMETRIC LIGHTING ANIMATIONS
+       ===================================================================== */
+    .lamp-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Volumetric Light Cone */
+    .light-cone {
+      position: absolute;
+      top: 146px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(920px, 125vw);
+      height: 680px;
+      background: radial-gradient(
+        ellipse 52% 85% at 50% 0%,
+        rgba(255, 207, 112, 0.32) 0%,
+        rgba(255, 157, 46, 0.14) 36%,
+        rgba(255, 157, 46, 0.04) 68%,
+        rgba(0, 0, 0, 0) 100%
+      );
+      clip-path: polygon(41% 0%, 59% 0%, 100% 100%, 0% 100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 5;
+      filter: blur(4px);
+    }
+
+    body.lamp-on .light-cone {
+      opacity: 1;
+    }
+
+    /* Warm Ambient Halo directly around the bulb */
+    .bulb-halo {
+      position: absolute;
+      top: 118px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 240px;
+      height: 240px;
+      border-radius: 9999px;
+      background: radial-gradient(
+        circle,
+        rgba(255, 224, 150, 0.58) 0%,
+        rgba(255, 157, 46, 0.22) 40%,
+        rgba(255, 157, 46, 0) 72%
+      );
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+      z-index: 6;
+    }
+
+    body.lamp-on .bulb-halo {
+      opacity: 1;
+    }
+
+    /* Realistic Warm-Up Flicker Keyframe */
+    @keyframes lampFlicker {
+      0% { opacity: 0; }
+      14% { opacity: 0.72; }
+      22% { opacity: 0.16; }
+      38% { opacity: 0.92; }
+      48% { opacity: 0.48; }
+      66% { opacity: 1; }
+      78% { opacity: 0.85; }
+      100% { opacity: 1; }
+    }
+
+    body.lamp-flickering .light-cone,
+    body.lamp-flickering .bulb-halo,
+    body.lamp-flickering #bulbGlowGroup {
+      animation: lampFlicker 0.62s ease-out forwards;
+    }
+
+    /* Springy Pull-Cord Animation */
+    #pullCordGroup {
+      transform-origin: 184px 142px;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+
+    @keyframes cordPullSpring {
+      0% { transform: translateY(0px); }
+      35% { transform: translateY(22px); }
+      65% { transform: translateY(-4px); }
+      85% { transform: translateY(3px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .cord-pulled {
+      animation: cordPullSpring 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Bulb SVG Glow State */
+    #bulbGlowGroup {
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    body.lamp-on #bulbGlowGroup {
+      opacity: 1;
+    }
+
+    /* =====================================================================
+       CONTACT CARD: SHADOWED (OFF) vs ILLUMINATED (ON)
+       ===================================================================== */
+    .contact-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(16, 16, 22, 0.92) 0%, rgba(10, 10, 14, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transform-style: preserve-3d;
+      transition:
+        opacity 0.65s ease,
+        filter 0.65s ease,
+        border-color 0.65s ease,
+        box-shadow 0.65s ease,
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Dimmed Silhouette State when Lamp is OFF */
+    body:not(.lamp-on) .contact-card {
+      opacity: 0.18;
+      filter: brightness(0.45) saturate(0.25);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.95);
+    }
+
+    /* Illuminated State when Lamp is ON */
+    body.lamp-on .contact-card {
+      opacity: 1;
+      filter: brightness(1) saturate(1);
+      border-color: rgba(255, 207, 112, 0.28);
+      box-shadow:
+        0 -16px 55px -16px rgba(255, 207, 112, 0.28),
+        0 28px 80px -20px rgba(0, 0, 0, 0.92),
+        inset 0 1px 0 rgba(255, 224, 155, 0.42);
+    }
+
+    /* Warm Top-Border Rim Light */
+    .card-rim-light {
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 207, 112, 0.95) 50%,
+        transparent 100%
+      );
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      pointer-events: none;
+    }
+
+    body.lamp-on .card-rim-light {
+      opacity: 1;
+    }
+
+    /* Cursor-Tracking Spotlight inside Card */
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        460px circle at var(--mouse-x, 50%) var(--mouse-y, 20%),
+        rgba(255, 207, 112, 0.13),
+        transparent 62%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    body.lamp-on .contact-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Staggered Reveal for Card Inner Items */
+    .reveal-item {
+      opacity: 0.25;
+      transform: translateY(10px);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.lamp-on .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    body.lamp-on .reveal-delay-1 { transition-delay: 0.08s; }
+    body.lamp-on .reveal-delay-2 { transition-delay: 0.16s; }
+    body.lamp-on .reveal-delay-3 { transition-delay: 0.24s; }
+    body.lamp-on .reveal-delay-4 { transition-delay: 0.32s; }
+    body.lamp-on .reveal-delay-5 { transition-delay: 0.40s; }
+
+    /* Outline / Warm-Lit Heading Word */
+    .connect-outline {
+      color: transparent;
+      -webkit-text-stroke: 1.8px rgba(255, 207, 112, 0.85);
+      text-shadow: 0 0 28px rgba(255, 157, 46, 0.28);
+    }
+
+    /* Dark-Mode Off Hint Overlay */
+    .off-hint {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    body.lamp-on .off-hint {
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col relative selection:bg-[#ff3b30] selection:text-white">
+  <!-- FLOATING DUST MOTES CANVAS (Bright inside the lamp light cone when ON) -->
+  <canvas
+    id="dustCanvas"
+    class="fixed inset-0 w-full h-full pointer-events-none z-10"
+    aria-hidden="true"
+  ></canvas>
+
+  <!-- FIXED TOP NAVBAR -->
+  <header class="fixed top-0 inset-x-0 z-40 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <a
+        href="index.html"
+        class="font-display font-extrabold tracking-[0.18em] text-xs sm:text-sm text-white hover:text-[#ff3b30] transition-colors flex items-center gap-2.5 shrink-0"
+      >
+        <span class="w-2 h-2 rounded-full bg-[#ff3b30] shadow-[0_0_12px_#ff3b30]"></span>
+        SOMESH UPADHYAY
+      </a>
+
+      <!-- Navigation Links -->
+      <nav aria-label="Primary Navigation" class="flex items-center gap-4 sm:gap-7 overflow-x-auto no-scrollbar">
+        <a
+          href="index.html#about"
+          class="text-[11px] sm:text-xs font-semibold tracking-[0.16em] text-[#8e8e9b] hover:text-white transition-colors whitespace-nowrap py-2"
+        >
+          ABOUT
+        </a>
+        <a
+          href="experience.html"
+          class="text-[11px] sm:text-xs font-semibold tracking-[0.16em] text-[#8e8e9b] hover:text-white transition-colors whitespace-nowrap py-2"
+        >
+          EXPERIENCE
+        </a>
+        <a
+          href="projects.html"
+          class="text-[11px] sm:text-xs font-semibold tracking-[0.16em] text-[#8e8e9b] hover:text-white transition-colors whitespace-nowrap py-2"
+        >
+          PROJECTS
+        </a>
+        <a
+          href="certificates.html"
+          class="text-[11px] sm:text-xs font-semibold tracking-[0.16em] text-[#8e8e9b] hover:text-white transition-colors whitespace-nowrap py-2"
+        >
+          CERTIFICATES
+        </a>
+        <a
+          href="contact.html"
+          aria-current="page"
+          class="text-[11px] sm:text-xs font-semibold tracking-[0.16em] text-white flex items-center gap-2 whitespace-nowrap py-2"
+        >
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff3b30] opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-[#ff3b30] shadow-[0_0_10px_#ff3b30]"></span>
+          </span>
+          CONTACT
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN INTERACTIVE LAMP + CONTACT SECTION -->
+  <main class="flex-1 relative z-20 pt-16 sm:pt-20 pb-20 px-4 sm:px-6 lg:px-8 flex flex-col items-center">
+    <!-- INTERACTIVE HANGING PENDANT LAMP -->
+    <div id="lampStage" class="lamp-stage w-full max-w-4xl mx-auto">
+      <!-- Volumetric Light Cone & Bulb Halo -->
+      <div class="light-cone" aria-hidden="true"></div>
+      <div class="bulb-halo" aria-hidden="true"></div>
+
+      <!-- Detailed SVG Hanging Pendant Lamp -->
+      <svg
+        id="lampSvg"
+        viewBox="0 0 320 225"
+        class="w-[240px] sm:w-[290px] h-auto relative z-20 select-none overflow-visible"
+        role="img"
+        aria-label="Interactive hanging pendant lamp"
+      >
+        <defs>
+          <!-- Matte-Black Metallic Dome Gradient -->
+          <linearGradient id="domeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#141419" />
+            <stop offset="28%" stop-color="#2c2c36" />
+            <stop offset="52%" stop-color="#16161d" />
+            <stop offset="82%" stop-color="#0b0b0f" />
+            <stop offset="100%" stop-color="#1c1c24" />
+          </linearGradient>
+
+          <!-- Warm Inner Dome Reflection -->
+          <radialGradient id="innerDomeWarm" cx="50%" cy="20%" r="70%">
+            <stop offset="0%" stop-color="#ffefbe" />
+            <stop offset="55%" stop-color="#ff9d2e" />
+            <stop offset="100%" stop-color="#2a1506" />
+          </radialGradient>
+
+          <!-- Glowing Glass Bulb Gradient -->
+          <radialGradient id="bulbLitGrad" cx="50%" cy="42%" r="55%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="45%" stop-color="#ffdf8a" />
+            <stop offset="100%" stop-color="#ff9d2e" />
+          </radialGradient>
+
+          <!-- Metallic Brass/Gold Tassel -->
+          <linearGradient id="brassGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#8a6c34" />
+            <stop offset="45%" stop-color="#f2d28b" />
+            <stop offset="100%" stop-color="#6e5324" />
+          </linearGradient>
+        </defs>
+
+        <!-- Ceiling Mount Canopy -->
+        <rect x="136" y="0" width="48" height="10" rx="3" fill="#181820" stroke="#2c2c38" stroke-width="1" />
+        <!-- Ceiling Cord -->
+        <line x1="160" y1="10" x2="160" y2="74" stroke="#262630" stroke-width="3.5" />
+        <line x1="159" y1="10" x2="159" y2="74" stroke="#454556" stroke-width="0.9" />
+
+        <!-- Clickable Lamp Shade & Bulb Group -->
+        <g id="lampShadeGroup" class="cursor-pointer">
+          <!-- Socket Cap -->
+          <rect x="148" y="68" width="24" height="16" rx="4" fill="#1d1d26" stroke="#363646" stroke-width="1" />
+
+          <!-- Inner Shade Opening (Dark when OFF) -->
+          <ellipse cx="160" cy="144" rx="74" ry="14" fill="#0d0d12" stroke="#23232e" stroke-width="1.5" />
+
+          <!-- Unlit Glass Bulb -->
+          <path
+            d="M148 136 C148 152, 152 162, 160 162 C168 162, 172 152, 172 136 Z"
+            fill="#1f1f29"
+            stroke="#3a3a4a"
+            stroke-width="1"
+          />
+
+          <!-- Lit Bulb & Inner Warm Reflection (Visible when ON) -->
+          <g id="bulbGlowGroup">
+            <ellipse cx="160" cy="144" rx="71" ry="12" fill="url(#innerDomeWarm)" opacity="0.95" />
+            <path
+              d="M148 136 C148 153, 152 163, 160 163 C168 163, 172 153, 172 136 Z"
+              fill="url(#bulbLitGrad)"
+            />
+            <!-- Filament -->
+            <path
+              d="M156 141 Q160 153 164 141"
+              fill="none"
+              stroke="#ffffff"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+          </g>
+
+          <!-- Sleek Matte-Black Metallic Dome Shade -->
+          <path
+            d="M148 82 C108 88, 86 116, 86 144 C112 135, 208 135, 234 144 C234 116, 212 88, 172 82 Z"
+            fill="url(#domeGrad)"
+            stroke="#2f2f3c"
+            stroke-width="1.4"
+          />
+          <!-- Specular Highlight on Dome -->
+          <path
+            d="M135 90 C118 98, 106 114, 102 132"
+            fill="none"
+            stroke="rgba(255,255,255,0.16)"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+        </g>
+
+        <!-- Dangling Beaded Pull-Chain Cord & Metallic Tassel -->
+        <g id="pullCordGroup" role="button" tabindex="0" aria-label="Pull lamp cord">
+          <!-- Invisible wider hit target for easy tapping -->
+          <rect x="172" y="138" width="28" height="84" fill="transparent" />
+          <!-- Beaded Chain -->
+          <circle cx="184" cy="146" r="2.2" fill="url(#brassGrad)" />
+          <circle cx="184" cy="153" r="2.2" fill="url(#brassGrad)" />
+          <circle cx="184" cy="160" r="2.2" fill="url(#brassGrad)" />
+          <circle cx="184" cy="167" r="2.2" fill="url(#brassGrad)" />
+          <circle cx="184" cy="174" r="2.2" fill="url(#brassGrad)" />
+          <circle cx="184" cy="181" r="2.2" fill="url(#brassGrad)" />
+          <circle cx="184" cy="188" r="2.2" fill="url(#brassGrad)" />
+          <!-- Metallic Tassel -->
+          <rect x="179" y="192" width="10" height="17" rx="4.5" fill="url(#brassGrad)" stroke="#ffdf8a" stroke-width="0.7" />
+          <circle cx="184" cy="212" r="2.6" fill="#f2d28b" />
+        </g>
+      </svg>
+
+      <!-- Sleek Toggle Lamp Pill Button -->
+      <div class="relative z-20 -mt-2 mb-6 flex flex-col items-center gap-2">
+        <button
+          id="toggleLampBtn"
+          type="button"
+          class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.05] hover:bg-white/[0.11] border border-white/15 hover:border-[#ffcf70]/50 text-xs font-semibold tracking-wider text-zinc-200 transition-all shadow-lg active:scale-95"
+        >
+          <span
+            id="lampStatusDot"
+            class="w-2 h-2 rounded-full bg-zinc-500 transition-all duration-300"
+          ></span>
+          <span id="lampBtnText">Pull Cord / Toggle Lamp</span>
+        </button>
+
+        <!-- Subtle Hint when Lamp is OFF -->
+        <p class="off-hint text-xs text-[#8e8e9b] tracking-wide">
+          Pull the lamp cord to reveal contact details
+        </p>
+      </div>
+    </div>
+
+    <!-- ILLUMINATED CONTACT CARD -->
+    <section
+      id="contactCard"
+      class="contact-card relative z-20 w-full max-w-2xl rounded-3xl p-6 sm:p-10 lg:p-12 overflow-hidden"
+      aria-label="Contact Information"
+    >
+      <!-- Warm Top Rim Light -->
+      <div class="card-rim-light" aria-hidden="true"></div>
+
+      <div class="relative z-10 text-center">
+        <!-- Eyebrow Badge -->
+        <div
+          class="reveal-item reveal-delay-1 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/10 mb-5"
+        >
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff3b30] opacity-80"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#ff3b30] shadow-[0_0_10px_#ff3b30]"></span>
+          </span>
+          <span class="text-[10px] sm:text-xs font-semibold tracking-[0.2em] text-zinc-200 uppercase">
+            AVAILABLE FOR PROJECTS &amp; COLLABORATIONS
+          </span>
+        </div>
+
+        <!-- Display Heading -->
+        <h1
+          class="reveal-item reveal-delay-2 font-display font-black tracking-tight text-4xl sm:text-5xl lg:text-6xl text-white leading-none"
+        >
+          LET'S <span class="connect-outline">CONNECT</span>
+        </h1>
+
+        <!-- Warm Subtitle -->
+        <p class="reveal-item reveal-delay-3 mt-4 text-sm sm:text-base text-[#8e8e9b] max-w-md mx-auto leading-relaxed">
+          Have an idea, project, or collaboration in mind? Reach out directly.
+        </p>
+
+        <!-- Interactive Contact Detail Rows -->
+        <div class="reveal-item reveal-delay-4 mt-8 space-y-3.5 text-left">
+          <!-- Email Row -->
+          <div
+            class="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-[#ffcf70]/40 transition-all"
+          >
+            <a
+              href="mailto:panditayush2233@gmail.com"
+              class="flex items-center gap-3.5 min-w-0 flex-1"
+            >
+              <span
+                class="w-11 h-11 rounded-xl bg-[#ffcf70]/10 border border-[#ffcf70]/25 text-[#ffcf70] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform"
+              >
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                  <path d="M22 6l-10 7L2 6"></path>
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <p class="text-[11px] font-semibold tracking-wider uppercase text-[#8e8e9b]">Email</p>
+                <p class="text-sm sm:text-base font-semibold text-white truncate group-hover:text-[#ffcf70] transition-colors">
+                  panditayush2233@gmail.com
+                </p>
+              </div>
+            </a>
+
+            <button
+              type="button"
+              data-copy="panditayush2233@gmail.com"
+              class="copy-btn inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-[#ffcf70] text-xs font-semibold text-zinc-200 hover:text-black border border-white/10 transition-all shrink-0"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Copy</span>
+            </button>
+          </div>
+
+          <!-- Phone Row -->
+          <div
+            class="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-[#ffcf70]/40 transition-all"
+          >
+            <a
+              href="tel:+917309011129"
+              class="flex items-center gap-3.5 min-w-0 flex-1"
+            >
+              <span
+                class="w-11 h-11 rounded-xl bg-[#ff3b30]/12 border border-[#ff3b30]/30 text-[#ff3b30] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform"
+              >
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                  ></path>
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <p class="text-[11px] font-semibold tracking-wider uppercase text-[#8e8e9b]">Phone</p>
+                <p class="text-sm sm:text-base font-semibold text-white truncate group-hover:text-[#ffcf70] transition-colors">
+                  +91 7309011129
+                </p>
+              </div>
+            </a>
+
+            <button
+              type="button"
+              data-copy="+91 7309011129"
+              class="copy-btn inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-[#ffcf70] text-xs font-semibold text-zinc-200 hover:text-black border border-white/10 transition-all shrink-0"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Prominent Glowing Social Buttons -->
+        <div class="reveal-item reveal-delay-5 mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <!-- LinkedIn Button -->
+          <a
+            href="https://www.linkedin.com/in/somesh-upadhyay-78210943b?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex items-center justify-center gap-3 py-3.5 px-5 rounded-2xl bg-[#0A66C2]/15 hover:bg-[#0A66C2] border border-[#0A66C2]/45 hover:border-[#0A66C2] text-sm font-bold text-white shadow-[0_0_25px_rgba(10,102,194,0.2)] hover:shadow-[0_0_32px_rgba(10,102,194,0.55)] transition-all duration-300"
+          >
+            <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"
+              />
+            </svg>
+            <span>Connect on LinkedIn</span>
+          </a>
+
+          <!-- Instagram Button -->
+          <a
+            href="https://www.instagram.com/itz_somesh_2280?dmpr=cTd0N3A3YTd2Z3Q="
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex items-center justify-center gap-3 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-[#f09433]/15 via-[#dc2743]/15 to-[#bc1888]/15 hover:from-[#f09433] hover:via-[#dc2743] hover:to-[#bc1888] border border-[#dc2743]/45 hover:border-transparent text-sm font-bold text-white shadow-[0_0_25px_rgba(220,39,67,0.2)] hover:shadow-[0_0_32px_rgba(220,39,67,0.55)] transition-all duration-300"
+          >
+            <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"
+              />
+            </svg>
+            <span>Follow on Instagram</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MINIMAL DARK FOOTER -->
+  <footer class="relative z-20 border-t border-white/10 bg-[#050507]/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="font-display font-bold tracking-[0.14em] text-xs text-zinc-300 text-center sm:text-left">
+        SOMESH UPADHYAY &mdash; <span class="text-[#8e8e9b]">AI &amp; TECH ENTHUSIAST</span>
+      </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <a
+          href="certificates.html"
+          class="px-4 py-1.5 rounded-full text-xs font-semibold text-zinc-300 bg-white/[0.04] border border-white/10 hover:border-[#ff3b30]/60 hover:text-white transition-all"
+        >
+          &larr; Certificates
+        </a>
+        <a
+          href="experience.html"
+          class="px-4 py-1.5 rounded-full text-xs font-semibold text-zinc-300 bg-white/[0.04] border border-white/10 hover:border-[#ff3b30]/60 hover:text-white transition-all"
+        >
+          Experience
+        </a>
+        <a
+          href="projects.html"
+          class="px-4 py-1.5 rounded-full text-xs font-semibold text-zinc-300 bg-white/[0.04] border border-white/10 hover:border-[#ff3b30]/60 hover:text-white transition-all"
+        >
+          Projects
+        </a>
+        <a
+          href="index.html"
+          class="px-4 py-1.5 rounded-full text-xs font-semibold text-zinc-300 bg-white/[0.04] border border-white/10 hover:border-[#ff3b30]/60 hover:text-white transition-all"
+        >
+          Back to Home &rarr;
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOAST FEEDBACK -->
+  <div
+    id="toast"
+    class="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-xl bg-[#0a0a0e] border border-[#ffcf70]/50 text-xs font-semibold text-white shadow-2xl opacity-0 translate-y-3 pointer-events-none transition-all duration-300"
+  >
+    Copied!
+  </div>
+
+  <!-- INTERACTIVE SCRIPT -->
+  <script>
+    /* =========================================================================
+       1. WEB AUDIO API SUBTLE SWITCH CLICK SOUND
+       ========================================================================= */
+    let audioCtx = null;
+
+    function playSwitchClick(turningOn) {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(turningOn ? 620 : 420, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(120, audioCtx.currentTime + 0.045);
+
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.055);
+      } catch (e) {
+        // Ignore audio errors if blocked by browser autoplay policy
+      }
+    }
+
+    /* =========================================================================
+       2. LAMP STATE & TOGGLE CONTROLLER
+       ========================================================================= */
+    let isLampOn = false;
+
+    function triggerCordAnimation() {
+      const cord = document.getElementById('pullCordGroup');
+      cord.classList.remove('cord-pulled');
+      void cord.offsetWidth; // force reflow
+      cord.classList.add('cord-pulled');
+    }
+
+    function setLampState(nextState, withSound = true) {
+      isLampOn = nextState;
+      triggerCordAnimation();
+      if (withSound) playSwitchClick(isLampOn);
+
+      const dot = document.getElementById('lampStatusDot');
+      const btnText = document.getElementById('lampBtnText');
+
+      if (isLampOn) {
+        document.body.classList.add('lamp-on', 'lamp-flickering');
+        dot.className = 'w-2 h-2 rounded-full bg-[#ffcf70] shadow-[0_0_12px_#ffcf70] transition-all duration-300';
+        btnText.textContent = 'Lamp ON • Pull to Turn Off';
+        setTimeout(() => document.body.classList.remove('lamp-flickering'), 650);
+      } else {
+        document.body.classList.remove('lamp-on', 'lamp-flickering');
+        dot.className = 'w-2 h-2 rounded-full bg-zinc-500 transition-all duration-300';
+        btnText.textContent = 'Lamp OFF • Pull to Light Up';
+      }
+    }
+
+    function initLampControls() {
+      const shade = document.getElementById('lampShadeGroup');
+      const cord = document.getElementById('pullCordGroup');
+      const toggleBtn = document.getElementById('toggleLampBtn');
+
+      const handleToggle = () => setLampState(!isLampOn, true);
+
+      shade.addEventListener('click', handleToggle);
+      cord.addEventListener('click', handleToggle);
+      cord.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleToggle();
+        }
+      });
+      toggleBtn.addEventListener('click', handleToggle);
+
+      // Auto pull cord & flicker ON smoothly 0.6s after page load
+      setTimeout(() => {
+        setLampState(true, false);
+      }, 600);
+    }
+
+    /* =========================================================================
+       3. COPY TO CLIPBOARD WITH TOAST FEEDBACK
+       ========================================================================= */
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2000);
+    }
+
+    function initCopyButtons() {
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const text = btn.dataset.copy;
+          const temp = document.createElement('textarea');
+          temp.value = text;
+          document.body.appendChild(temp);
+          temp.select();
+          try {
+            document.execCommand('copy');
+            showToast(`Copied: ${text}`);
+          } catch (err) {
+            showToast('Unable to copy');
+          }
+          document.body.removeChild(temp);
+        });
+      });
+    }
+
+    /* =========================================================================
+       4. SUBTLE 3D TILT & CURSOR SPOTLIGHT ON CONTACT CARD
+       ========================================================================= */
+    function initCardTilt() {
+      const card = document.getElementById('contactCard');
+
+      card.addEventListener('mousemove', (e) => {
+        if (!isLampOn) return;
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+
+        const rotateY = (x / rect.width - 0.5) * 6;
+        const rotateX = (y / rect.height - 0.5) * -6;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+      });
+    }
+
+    /* =========================================================================
+       5. FLOATING DUST MOTES CANVAS (BRIGHT INSIDE LAMP CONE WHEN ON)
+       ========================================================================= */
+    function initDustCanvas() {
+      const canvas = document.getElementById('dustCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let motes = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        const count = Math.min(75, Math.max(36, Math.floor((width * height) / 22000)));
+        motes = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: -Math.random() * 0.25 - 0.06,
+          r: Math.random() * 1.8 + 0.6,
+          phase: Math.random() * Math.PI * 2,
+        }));
+      }
+
+      window.addEventListener('resize', resize);
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        const coneTopX = width / 2;
+        const coneTopY = 210;
+
+        for (let i = 0; i < motes.length; i++) {
+          const m = motes[i];
+          m.phase += 0.015;
+          m.x += m.vx + Math.sin(m.phase) * 0.14;
+          m.y += m.vy;
+
+          if (m.y < -10) {
+            m.y = height + 10;
+            m.x = Math.random() * width;
+          }
+          if (m.x < -10) m.x = width + 10;
+          if (m.x > width + 10) m.x = -10;
+
+          // Check if mote is inside the volumetric light cone below the lamp
+          let alpha = 0.08;
+          let color = '255, 255, 255';
+
+          if (isLampOn && m.y > coneTopY) {
+            const dy = m.y - coneTopY;
+            const halfSpread = 70 + dy * 0.62;
+            const dx = Math.abs(m.x - coneTopX);
+
+            if (dx < halfSpread) {
+              const radialFactor = 1 - dx / halfSpread;
+              const verticalFactor = Math.max(0, 1 - dy / 680);
+              alpha = 0.12 + radialFactor * verticalFactor * 0.72;
+              color = '255, 215, 130';
+            }
+          }
+
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${color}, ${alpha.toFixed(3)})`;
+          ctx.fill();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      resize();
+      animate();
+    }
+
+    /* =========================================================================
+       6. BOOTSTRAP ON WINDOW LOAD
+       ========================================================================= */
+    window.addEventListener('load', () => {
+      initDustCanvas();
+      initLampControls();
+      initCopyButtons();
+      initCardTilt();
+    });
+  </script>
+</body>
+</html>

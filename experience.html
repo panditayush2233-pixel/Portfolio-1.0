@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Education &amp; Experience — Somesh Upadhyay</title>
+
+  <!-- Google Fonts: Montserrat (Display) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ================= DESIGN TOKENS & RESET ================= */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #000000;
+      --surface: #0a0a0e;
+      --surface-2: #111118;
+      --fg: #ffffff;
+      --muted: #8e8e9b;
+      --accent: #ff3b30;
+      --accent-soft: rgba(255, 59, 48, 0.16);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hover: rgba(255, 255, 255, 0.26);
+      --font-display: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--fg);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      position: relative;
+    }
+
+    /* ================= AMBIENT BACKGROUND ================= */
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bg-glow {
+      position: fixed;
+      width: 560px;
+      height: 560px;
+      border-radius: 50%;
+      filter: blur(130px);
+      opacity: 0.16;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+
+    .bg-glow.orb-1 {
+      top: -160px;
+      right: -120px;
+      background: radial-gradient(circle, #ff3b30 0%, transparent 70%);
+    }
+
+    .bg-glow.orb-2 {
+      bottom: -180px;
+      left: -140px;
+      background: radial-gradient(circle, #4f6bff 0%, transparent 70%);
+      animation-delay: -6s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-40px, 35px) scale(1.12); }
+    }
+
+    /* ================= FIXED GLASSMORPHIC NAVBAR ================= */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 24px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: padding 0.3s ease, background 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      padding: 16px 48px;
+      background: rgba(0, 0, 0, 0.85);
+    }
+
+    .nav-brand {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      color: var(--fg);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.62);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.25s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--fg);
+    }
+
+    .nav-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    main {
+      position: relative;
+      z-index: 2;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 150px 6vw 110px;
+    }
+
+    /* ================= PAGE HERO ================= */
+    .page-hero {
+      margin-bottom: 90px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.1s;
+    }
+
+    .eyebrow-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+
+    .page-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(2.6rem, 6.8vw, 5.6rem);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.2s;
+    }
+
+    .page-title .outline-text {
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.55);
+    }
+
+    .page-subtitle {
+      max-width: 660px;
+      font-size: clamp(1rem, 1.35vw, 1.15rem);
+      line-height: 1.7;
+      color: var(--muted);
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.35s;
+    }
+
+    /* 4-Column Animated Stats Strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 44px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.48s;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .stat-pill:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-3px);
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 2.4vw, 2rem);
+      color: var(--fg);
+      margin-bottom: 4px;
+    }
+
+    .stat-num span {
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ================= SECTION HEADERS ================= */
+    .section-block {
+      margin-bottom: 110px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 42px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(1.9rem, 3.8vw, 3.1rem);
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+    }
+
+    .section-index {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    /* ================= SPOTLIGHT & 3D TILT CARD ================= */
+    .glow-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+      transform-style: preserve-3d;
+    }
+
+    .glow-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 59, 48, 0.14),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .glow-card:hover::before {
+      opacity: 1;
+    }
+
+    .glow-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    /* ================= 01. EDUCATION CARD ================= */
+    .edu-card {
+      padding: 40px 42px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .edu-emblem {
+      width: 76px;
+      height: 76px;
+      border-radius: 18px;
+      background: rgba(255, 59, 48, 0.1);
+      border: 1px solid rgba(255, 59, 48, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .edu-emblem::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 22px;
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      animation: spinSlow 22s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+
+    .edu-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ff6b62;
+      background: var(--accent-soft);
+      padding: 6px 13px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .edu-degree {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.35rem, 2.4vw, 1.95rem);
+      margin-bottom: 8px;
+      letter-spacing: -0.015em;
+    }
+
+    .edu-college {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .edu-desc {
+      font-size: 0.94rem;
+      line-height: 1.68;
+      color: var(--muted);
+      max-width: 650px;
+    }
+
+    .edu-year-box {
+      text-align: right;
+      padding-left: 24px;
+      border-left: 1px solid var(--border);
+    }
+
+    .edu-year {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.55rem;
+      color: var(--fg);
+    }
+
+    .edu-status {
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ================= 02. EXPERIENCE TIMELINE ================= */
+    .timeline-wrap {
+      position: relative;
+      padding-left: 44px;
+    }
+
+    .timeline-rail {
+      position: absolute;
+      left: 13px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .timeline-progress {
+      width: 100%;
+      height: 0%;
+      background: linear-gradient(to bottom, #ff3b30, #ffffff);
+      box-shadow: 0 0 14px rgba(255, 59, 48, 0.85);
+      transition: height 0.15s linear;
+    }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-node {
+      position: absolute;
+      left: -38px;
+      top: 32px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #000;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+      z-index: 2;
+    }
+
+    .timeline-item.in-view .timeline-node {
+      border-color: var(--accent);
+      background: var(--accent);
+      box-shadow: 0 0 16px rgba(255, 59, 48, 0.85);
+      transform: scale(1.1);
+    }
+
+    .exp-card {
+      padding: 32px 34px;
+    }
+
+    .exp-card.with-preview {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .exp-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .exp-title-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .exp-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .exp-role {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.12rem, 1.85vw, 1.45rem);
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+
+    .exp-org {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.76);
+      font-weight: 500;
+    }
+
+    .exp-duration {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.03);
+      white-space: nowrap;
+    }
+
+    .exp-desc {
+      font-size: 0.96rem;
+      line-height: 1.72;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    /* Interactive Phone-Ratio Screenshot Thumbnail */
+    .exp-shot {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #0d0d12;
+      aspect-ratio: 9 / 14;
+      max-height: 280px;
+      width: 100%;
+      cursor: pointer;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+      z-index: 2;
+    }
+
+    .exp-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .exp-shot:hover {
+      border-color: rgba(255, 59, 48, 0.7);
+      transform: translateY(-4px);
+    }
+
+    .exp-shot:hover img {
+      transform: scale(1.05);
+    }
+
+    .shot-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    /* ================= 03. PLATFORMS & WEBSITES GRID ================= */
+    .builds-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .build-card {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .build-shot {
+      position: relative;
+      height: 320px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #0c0c10;
+      margin-bottom: 20px;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .build-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .build-card:hover .build-shot img {
+      transform: scale(1.05);
+    }
+
+    .build-shot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, transparent 35%);
+      pointer-events: none;
+    }
+
+    .build-kicker {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .build-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.18rem;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .build-desc {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    /* ================= FULLSCREEN LIGHTBOX MODAL ================= */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox img {
+      max-height: 82vh;
+      max-width: 92vw;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
+      transform: scale(0.94);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lightbox.open img {
+      transform: scale(1);
+    }
+
+    .lightbox-caption {
+      margin-top: 16px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.9);
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 24px;
+      right: 28px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .lightbox-close:hover {
+      background: var(--accent);
+      transform: rotate(90deg);
+    }
+
+    /* ================= SCROLL REVEAL ================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--border);
+      padding: 36px 6vw;
+      background: rgba(0, 0, 0, 0.85);
+    }
+
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+    }
+
+    .footer-back {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.82);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .footer-back:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--border-hover);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 980px) {
+      .stats-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .edu-card {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 30px 26px;
+      }
+      .edu-year-box {
+        text-align: left;
+        padding-left: 0;
+        padding-top: 16px;
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
+      .exp-card.with-preview {
+        grid-template-columns: 1fr;
+      }
+      .exp-shot {
+        max-height: 360px;
+        max-width: 280px;
+      }
+      .builds-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .navbar {
+        padding: 18px 22px;
+      }
+      .nav-links {
+        gap: 16px;
+      }
+      .nav-links {
+        gap: 14px;
+        overflow-x: auto;
+        max-width: 60vw;
+        scrollbar-width: none;
+      }
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+      .nav-link {
+        font-size: 0.65rem;
+        white-space: nowrap;
+      }
+      main {
+        padding: 126px 20px 80px;
+      }
+      .timeline-wrap {
+        padding-left: 32px;
+      }
+      .timeline-node {
+        left: -26px;
+      }
+      .exp-card {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Dust + Interactive Constellation Canvas -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="bg-glow orb-1" aria-hidden="true"></div>
+  <div class="bg-glow orb-2" aria-hidden="true"></div>
+
+  <!-- 1. Fixed Glassmorphic Top Navbar -->
+    <header class="navbar" id="navbar">
+    <a href="index.html" class="nav-brand">SOMESH UPADHYAY</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html#about" class="nav-link">ABOUT</a>
+      <a href="experience.html" class="nav-link active"><span class="nav-dot"></span>EXPERIENCE</a>
+      <a href="projects.html" class="nav-link">PROJECTS</a>
+      <a href="certificates.html" class="nav-link">CERTIFICATES</a>
+      <a href="contact.html" class="nav-link">CONTACT</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 3. Page Hero & Animated Stats Strip -->
+    <section class="page-hero">
+      <div class="eyebrow">
+        <span class="eyebrow-pulse"></span>
+        <span>Journey &amp; Milestones</span>
+      </div>
+      <h1 class="page-title">
+        Education <span class="outline-text">&amp;</span><br />Experience
+      </h1>
+      <p class="page-subtitle">
+        Building brands, Ed-Tech platforms, and modern web products from the ground up — combining business fundamentals with AI, creative execution, and hands-on product building.
+      </p>
+
+      <div class="stats-strip">
+        <div class="stat-pill">
+          <div class="stat-num" data-count="6" data-suffix="+">0</div>
+          <div class="stat-label">Months in Ed-Tech</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-num" data-count="2" data-suffix="">0</div>
+          <div class="stat-label">Ventures Founded</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-num" data-count="5" data-suffix="+">0</div>
+          <div class="stat-label">Live Products Built</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-num">BBA<span>.</span></div>
+          <div class="stat-label">1st Year Student</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. SECTION 01: EDUCATION ================= -->
+    <section class="section-block" id="education">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-tag">Academic Foundation</div>
+          <h2 class="section-heading">Education</h2>
+        </div>
+        <span class="section-index">01</span>
+      </div>
+
+      <article class="glow-card edu-card reveal" data-tilt>
+        <div class="edu-emblem" aria-hidden="true">
+          <!-- Graduation Cap SVG -->
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ff5c52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10L12 5 2 10l10 5 10-5z" />
+            <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5" />
+            <path d="M22 10v6" />
+          </svg>
+        </div>
+
+        <div>
+          <div class="edu-badge"><span>Currently Pursuing</span></div>
+          <h3 class="edu-degree">Bachelor of Business Administration (BBA)</h3>
+          <div class="edu-college">1st Year BBA Student — Shambhunath College Of Education</div>
+          <p class="edu-desc">
+            Building a strong foundation in management, business strategy, economics, and operations while actively applying real-world entrepreneurship, AI tools, and digital product development outside the classroom.
+          </p>
+        </div>
+
+        <div class="edu-year-box">
+          <div class="edu-year">1st Year</div>
+          <div class="edu-status">Undergraduate</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= 5. SECTION 02: EXPERIENCE TIMELINE ================= -->
+    <section class="section-block" id="experience">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-tag">Work &amp; Entrepreneurship</div>
+          <h2 class="section-heading">Experience</h2>
+        </div>
+        <span class="section-index">02</span>
+      </div>
+
+      <div class="timeline-wrap" id="timelineWrap">
+        <div class="timeline-rail">
+          <div class="timeline-progress" id="timelineProgress"></div>
+        </div>
+
+        <div class="timeline-list">
+          <!-- Card 1: Ed-Tech Educators -->
+          <div class="timeline-item reveal">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <article class="glow-card exp-card" data-tilt>
+              <div class="exp-top">
+                <div class="exp-title-group">
+                  <div class="exp-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="3" width="20" height="14" rx="2" />
+                      <path d="M8 21h8" />
+                      <path d="M12 17v4" />
+                      <path d="M10 9l5 2.5L10 14V9z" fill="#ff3b30" stroke="none" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="exp-role">Creative &amp; Digital Collaborator — Ed-Tech Educators</h3>
+                    <div class="exp-org">Ed-Tech Creator Ecosystem</div>
+                  </div>
+                </div>
+                <span class="exp-duration">6+ Months</span>
+              </div>
+              <p class="exp-desc">
+                Collaborated hands-on with Ed-Tech educators for over 6 months — supporting educational content delivery, high-converting visual assets, presentations, promotional graphics, and digital growth workflows tailored for students.
+              </p>
+              <div class="chip-row">
+                <span class="chip">Ed-Tech</span>
+                <span class="chip">Content &amp; Visual Design</span>
+                <span class="chip">Creator Workflows</span>
+                <span class="chip">6+ Months</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 2: First Flight Mentorship Platform -->
+          <div class="timeline-item reveal">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <article class="glow-card exp-card with-preview" data-tilt>
+              <div>
+                <div class="exp-top">
+                  <div class="exp-title-group">
+                    <div class="exp-icon" aria-hidden="true">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+                        <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+                        <circle cx="15.5" cy="8.5" r="1.5" fill="#ff3b30" stroke="none" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 class="exp-role">Co-Founder — First Flight Mentorship Platform</h3>
+                      <div class="exp-org">Super 17 &bull; 12th Boards, CUET &amp; NEET</div>
+                    </div>
+                  </div>
+                  <span class="exp-duration">Co-Founder</span>
+                </div>
+                <p class="exp-desc">
+                  Co-founded and built the First Flight Mentorship Platform to guide 12th Boards, CUET, and NEET aspirants with structured year-long mentorship, exam strategy, and career clarity — handling platform direction, branding, and digital presence.
+                </p>
+                <div class="chip-row">
+                  <span class="chip">Co-Founder</span>
+                  <span class="chip">Mentorship Platform</span>
+                  <span class="chip">Product Building</span>
+                </div>
+              </div>
+
+              <div class="exp-shot" data-lightbox-caption="FirstFlight — Super 17 Mentorship Platform">
+                <img
+                  src="assets/26037.png"
+                  alt="FirstFlight Super 17 Mentorship Platform UI"
+                  loading="lazy"
+                  onerror="this.onerror=null;this.src='https://placehold.co/450x700/0d0d12/d9ff00?text=FIRSTFLIGHT%0ASuper+17+Mentorship';"
+                />
+                <span class="shot-badge">View Full</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 3: Grainora -->
+          <div class="timeline-item reveal">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <article class="glow-card exp-card with-preview" data-tilt>
+              <div>
+                <div class="exp-top">
+                  <div class="exp-title-group">
+                    <div class="exp-icon" aria-hidden="true">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22V8" />
+                        <path d="M12 8C12 4.5 15.5 2 19 2c0 3.5-2.5 6-7 6z" />
+                        <path d="M12 13C12 9.5 8.5 7 5 7c0 3.5 2.5 6 7 6z" />
+                        <circle cx="12" cy="8" r="1.6" fill="#ff3b30" stroke="none" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 class="exp-role">Founder — Grainora</h3>
+                      <div class="exp-org">Purani Parampara, Nayi Sehat &bull; Self-Built Brand</div>
+                    </div>
+                  </div>
+                  <span class="exp-duration">Founder</span>
+                </div>
+                <p class="exp-desc">
+                  Conceptualized, designed, and built the Grainora wellness brand independently from scratch — shaping its traditional millet-based product story, packaging identity, e-commerce experience, and customer-first brand language.
+                </p>
+                <div class="chip-row">
+                  <span class="chip">Founder</span>
+                  <span class="chip">Brand Building</span>
+                  <span class="chip">0 to 1 Execution</span>
+                </div>
+              </div>
+
+              <div class="exp-shot" data-lightbox-caption="Grainora — Purani Parampara, Nayi Sehat">
+                <img
+                  src="assets/26046.png"
+                  alt="Grainora Brand Website UI"
+                  loading="lazy"
+                  onerror="this.onerror=null;this.src='https://placehold.co/450x700/163826/f5efe0?text=Grainora%0APurani+Parampara,+Nayi+Sehat';"
+                />
+                <span class="shot-badge">View Full</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. SECTION 03: PLATFORMS & WEBSITES BUILT ================= -->
+    <section class="section-block" id="builds">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-tag">Hands-On Product Builds</div>
+          <h2 class="section-heading">Platforms &amp; Websites Built</h2>
+        </div>
+        <span class="section-index">03</span>
+      </div>
+
+      <div class="builds-grid">
+        <!-- Card 1: Ganga Bhojnalaya & Restaurant -->
+        <article class="glow-card build-card reveal" data-tilt>
+          <div>
+            <div class="build-shot" data-lightbox-caption="Ganga Bhojnalaya — Online Order Website">
+              <img
+                src="assets/26034.png"
+                alt="Ganga Bhojnalaya & Restaurant Online Order Website"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/450x640/2b1710/f5d6ba?text=Ganga+Bhojnalaya%0AOnline+Order+Website';"
+              />
+              <span class="shot-badge">View Full</span>
+            </div>
+            <div class="build-kicker">Food-Tech Web App</div>
+            <h3 class="build-title">Ganga Bhojnalaya — Online Order Website</h3>
+            <p class="build-desc">
+              A streamlined online ordering &amp; table-booking website built for restaurants — featuring interactive menu browsing, cart management, and instant WhatsApp orders.
+            </p>
+          </div>
+          <div class="chip-row">
+            <span class="chip">Online Ordering</span>
+            <span class="chip">WhatsApp Orders</span>
+          </div>
+        </article>
+
+        <!-- Card 2: Mind Refreshing & Comeback Website -->
+        <article class="glow-card build-card reveal" data-tilt>
+          <div>
+            <div class="build-shot" data-lightbox-caption="Mind Refreshing &amp; Comeback Website">
+              <img
+                src="assets/26041.png"
+                alt="Mind Refreshing & Comeback Website"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/450x640/26210b/ffe566?text=Mind+Refreshing+%26%0AComeback+Website';"
+              />
+              <span class="shot-badge">View Full</span>
+            </div>
+            <div class="build-kicker">Wellness &amp; Mindset</div>
+            <h3 class="build-title">Mind Refreshing &amp; Comeback Website</h3>
+            <p class="build-desc">
+              A playful, interactive mood-recharge experience designed to help users reset mentally, pick their current mood, and activate their comeback with uplifting prompts.
+            </p>
+          </div>
+          <div class="chip-row">
+            <span class="chip">Mood Recharge</span>
+            <span class="chip">Interactive Web</span>
+          </div>
+        </article>
+
+        <!-- Card 3: Sangam Tour & Travels -->
+        <article class="glow-card build-card reveal" data-tilt>
+          <div>
+            <div class="build-shot" data-lightbox-caption="Sangam Tour &amp; Travels — Cab Booking Platform">
+              <img
+                src="assets/26042.png"
+                alt="Sangam Tour & Travels Cab Booking Platform"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/450x640/121216/ffb703?text=Sangam+Tour+%26+Travels%0ACab+Booking+Platform';"
+              />
+              <span class="shot-badge">View Full</span>
+            </div>
+            <div class="build-kicker">Mobility Platform</div>
+            <h3 class="build-title">Sangam Tour &amp; Travels — Cab Booking Platform</h3>
+            <p class="build-desc">
+              A sleek dark-mode city cab booking platform built for quick ride reservations, fleet exploration, and seamless local &amp; outstation travel bookings.
+            </p>
+          </div>
+          <div class="chip-row">
+            <span class="chip">Cab Booking</span>
+            <span class="chip">Fleet UI</span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Minimal Dark Footer -->
+    <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-name">SOMESH UPADHYAY &mdash; AI &amp; TECH ENTHUSIAST</span>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="index.html" class="footer-back">&larr; Home</a>
+        <a href="projects.html" class="footer-back">Next: Projects &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 7. Fullscreen Image Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+    <img id="lightboxImg" src="" alt="Preview" />
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <script>
+    window.onload = function () {
+      try {
+        /* 1. Ambient Dust + Interactive Constellation Particle Canvas */
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+        let w = window.innerWidth;
+        let h = window.innerHeight;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+        let dots = [];
+        const pointer = { x: -9999, y: -9999 };
+
+        function resize() {
+          w = window.innerWidth;
+          h = window.innerHeight;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const count = Math.min(70, Math.floor((w * h) / 21000));
+          dots = Array.from({ length: count }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 1.5 + 0.5,
+            vx: (Math.random() - 0.5) * 0.32,
+            vy: (Math.random() - 0.5) * 0.32,
+            a: Math.random() * 0.4 + 0.12
+          }));
+        }
+
+        function drawParticles() {
+          ctx.clearRect(0, 0, w, h);
+
+          for (let i = 0; i < dots.length; i++) {
+            const p = dots[i];
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.x < 0) p.x = w;
+            if (p.x > w) p.x = 0;
+            if (p.y < 0) p.y = h;
+            if (p.y > h) p.y = 0;
+
+            ctx.fillStyle = `rgba(255,255,255,${p.a})`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Red glowing lines connecting to mouse cursor within 160px
+            const dxm = p.x - pointer.x;
+            const dym = p.y - pointer.y;
+            const distMouse = Math.hypot(dxm, dym);
+            if (distMouse < 160) {
+              ctx.strokeStyle = `rgba(255, 59, 48, ${(1 - distMouse / 160) * 0.28})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(pointer.x, pointer.y);
+              ctx.stroke();
+            }
+
+            // Faint white connecting lines between nearby particles
+            for (let j = i + 1; j < dots.length; j++) {
+              const q = dots[j];
+              const dist = Math.hypot(p.x - q.x, p.y - q.y);
+              if (dist < 110) {
+                ctx.strokeStyle = `rgba(255,255,255,${(1 - dist / 110) * 0.06})`;
+                ctx.lineWidth = 0.8;
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(q.x, q.y);
+                ctx.stroke();
+              }
+            }
+          }
+          requestAnimationFrame(drawParticles);
+        }
+
+        window.addEventListener('mousemove', (e) => {
+          pointer.x = e.clientX;
+          pointer.y = e.clientY;
+        }, { passive: true });
+
+        window.addEventListener('resize', resize);
+        resize();
+        requestAnimationFrame(drawParticles);
+
+        /* 2. Navbar Scroll State & Scroll-Filling Glowing Timeline Rail */
+        const navbar = document.getElementById('navbar');
+        const timelineWrap = document.getElementById('timelineWrap');
+        const timelineProgress = document.getElementById('timelineProgress');
+
+        function onScroll() {
+          navbar.classList.toggle('scrolled', window.scrollY > 30);
+
+          if (timelineWrap && timelineProgress) {
+            const rect = timelineWrap.getBoundingClientRect();
+            const trigger = window.innerHeight * 0.68;
+            const raw = (trigger - rect.top) / rect.height;
+            const clamped = Math.max(0, Math.min(1, raw));
+            timelineProgress.style.height = `${clamped * 100}%`;
+          }
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        /* 3. Smooth Scroll Reveal Observer */
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+              }
+            });
+          },
+          { threshold: 0.14 }
+        );
+
+        document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+        /* 4. Animated Stat Counters */
+        document.querySelectorAll('.stat-num[data-count]').forEach((el) => {
+          const target = parseInt(el.dataset.count, 10);
+          const suffix = el.dataset.suffix || '';
+          const duration = 900;
+          const start = performance.now();
+
+          function tick(now) {
+            const t = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - t, 3);
+            const current = Math.round(eased * target);
+            el.innerHTML = `${current}<span>${suffix}</span>`;
+            if (t < 1) requestAnimationFrame(tick);
+          }
+          setTimeout(() => requestAnimationFrame(tick), 450);
+        });
+
+        /* 5. Mouse-Tracking Radial Spotlight Glow & Subtle Desktop 3D Tilt */
+        document.querySelectorAll('.glow-card').forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const r = card.getBoundingClientRect();
+            const x = e.clientX - r.left;
+            const y = e.clientY - r.top;
+            card.style.setProperty('--mx', `${x}px`);
+            card.style.setProperty('--my', `${y}px`);
+
+            if (card.hasAttribute('data-tilt') && window.innerWidth > 900) {
+              const rx = ((y / r.height) - 0.5) * -4;
+              const ry = ((x / r.width) - 0.5) * 4;
+              card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+            }
+          });
+
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+          });
+        });
+
+        /* 6. Fullscreen Lightbox Viewer */
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const lightboxClose = document.getElementById('lightboxClose');
+
+        function openLightbox(src, caption) {
+          lightboxImg.src = src;
+          lightboxCaption.textContent = caption || '';
+          lightbox.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+          lightbox.classList.remove('open');
+          document.body.style.overflow = '';
+        }
+
+        document.querySelectorAll('[data-lightbox-caption]').forEach((container) => {
+          container.addEventListener('click', () => {
+            const img = container.querySelector('img');
+            if (img) {
+              openLightbox(img.src, container.dataset.lightboxCaption);
+            }
+          });
+        });
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+          if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeLightbox();
+        });
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    };
+  </script>
+</body>
+</html>

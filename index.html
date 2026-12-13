@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Somesh Upadhyay — AI & Tech Enthusiast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+    <header class="navbar" id="navbar">
+    <a href="index.html#hero" class="nav-brand">SOMESH UPADHYAY</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#about" class="nav-link active"><span class="nav-dot"></span>ABOUT</a>
+      <a href="experience.html" class="nav-link">EXPERIENCE</a>
+      <a href="projects.html" class="nav-link">PROJECTS</a>
+      <a href="certificates.html" class="nav-link">CERTIFICATES</a>
+      <a href="contact.html" class="nav-link">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <!-- Ambient floating dust background -->
+    <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+    <!-- Portrait stage: dots coalesce into real photo (no permanent dot overlay) -->
+    <div class="portrait-stage" id="portraitStage">
+      <div class="bg-glitch-text" id="bgGlitchText" data-text="DEVELOPER" aria-hidden="true">DEVELOPER</div>
+      <canvas id="particleCanvas" class="particle-canvas"></canvas>
+      <img
+        id="realPortrait"
+        src="assets/somesh.png"
+        alt="Somesh Upadhyay"
+        class="real-portrait"
+        draggable="false"
+      />
+    </div>
+
+    <!-- Kinetic Intro Overlay (Dot -> SOMESH UPADHYAY -> PORTFOLIO) -->
+    <div class="hero-content" id="heroContent">
+      <div class="intro-orb" id="introOrb" aria-hidden="true"></div>
+      <div class="hero-title-wrap" id="heroTitleWrap">
+        <h1 class="hero-title" id="heroTitle" aria-label="Somesh Upadhyay Portfolio"></h1>
+        <p class="hero-subtitle" id="heroSubtitle">AI &amp; Tech Enthusiast</p>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-cue" id="scrollCue" aria-hidden="true">
+      <span>SCROLL</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- About Me / Intro Section -->
+  <section class="about-section" id="about">
+    <div class="about-container">
+      <div class="about-left">
+        <h2 class="intro-heading">Intro</h2>
+      </div>
+      <div class="about-right">
+        <!-- =========================================================
+             ADD YOUR ABOUT ME TEXT MANUALLY HERE
+             Replace the paragraphs below with your own bio anytime!
+             ========================================================= -->
+        <p class="about-lead">
+          Hi, I'm <strong>Somesh Upadhyay</strong> — an AI &amp; Tech Enthusiast passionate about exploring emerging technologies, creative digital workflows, and building modern web experiences.
+        </p>
+        <p class="about-body">
+          [Replace this placeholder text with your own story, skills, education, and what drives your work in AI, design, and technology. You can edit this directly inside <code>index.html</code>.]
+        </p>
+        <div class="about-tags">
+          <span>Artificial Intelligence</span>
+          <span>Tech &amp; Automation</span>
+          <span>Digital Design</span>
+          <span>Creative Media</span>
+        </div>
+        <!-- =========================================================
+             END OF ABOUT ME SECTION
+             ========================================================= -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Sequence Navigation -->
+  <section class="explore-section" id="explore" aria-label="Explore portfolio pages">
+    <div class="explore-container">
+      <div class="explore-head">
+        <span class="explore-kicker">EXPLORE NEXT</span>
+        <h2 class="explore-heading">Continue the Journey</h2>
+      </div>
+      <div class="explore-grid">
+        <a href="experience.html" class="explore-card">
+          <span class="explore-num">01</span>
+          <h3>Education &amp; Experience</h3>
+          <p>BBA journey, Ed-Tech collaborations, FirstFlight &amp; Grainora.</p>
+          <span class="explore-arrow">Open Page &rarr;</span>
+        </a>
+        <a href="projects.html" class="explore-card">
+          <span class="explore-num">02</span>
+          <h3>Featured Projects</h3>
+          <p>Interactive video demos of live platforms &amp; web apps built.</p>
+          <span class="explore-arrow">Open Page &rarr;</span>
+        </a>
+        <a href="certificates.html" class="explore-card">
+          <span class="explore-num">03</span>
+          <h3>Certificates</h3>
+          <p>Verified AI, Cloud, ML &amp; Business credentials wall.</p>
+          <span class="explore-arrow">Open Page &rarr;</span>
+        </a>
+        <a href="contact.html" class="explore-card">
+          <span class="explore-num">04</span>
+          <h3>Contact</h3>
+          <p>Interactive pendant lamp contact card, email, phone &amp; socials.</p>
+          <span class="explore-arrow">Open Page &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimal Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-inner">
+      <span class="footer-name">SOMESH UPADHYAY &mdash; AI &amp; TECH ENTHUSIAST</span>
+      <div class="footer-links">
+        <a href="experience.html" class="footer-next">Next: Experience &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Replay Intro Button -->
+  <button class="replay-btn" id="replayBtn" type="button" title="Replay intro animation">
+    &#8635; Replay Intro
+  </button>
+
+  <!-- Pre-encoded cutout for offline zero-CORS particle sampling -->
+  <script src="assets/photo-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
